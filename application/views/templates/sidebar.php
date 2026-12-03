@@ -70,16 +70,18 @@ $user_level = $current_user['level'] ?? $ci->session->userdata('level') ?? 'user
     </a>
 
     <!-- MENU MASTER DATA -->
-    <div class="sidebar-section">MASTER DATA</div>
-    <a href="<?= site_url('MasterData/KategoriRisiko') ?>" class="nav <?= ($active_menu === 'm_kategori_risiko') ? 'active' : '' ?>" style="text-decoration:none" title="Kategori Risiko">
-        <span class="nav-icon">≡</span> <span class="nav-label">Kategori Risiko</span>
-    </a>
-    <a href="<?= site_url('MasterData/SumberRisiko') ?>" class="nav <?= ($active_menu === 'm_sumber_risiko') ? 'active' : '' ?>" style="text-decoration:none" title="Sumber Risiko">
-        <span class="nav-icon">≡</span> <span class="nav-label">Sumber Risiko</span>
-    </a>
-    <a href="<?= site_url('MasterData/KriteriaDampakKemungkinan') ?>" class="nav <?= ($active_menu === 'm_kriteria_dampak_kemungkinan') ? 'active' : '' ?>" style="text-decoration:none" title="Kriteria Dampak & Kemungkinan">
-        <span class="nav-icon">≡</span> <span class="nav-label">Kriteria Dampak & Kemungkinan</span>
-    </a>
+    <?php if ($user_level === 'admin'): ?>
+      <div class="sidebar-section">MASTER DATA</div>
+      <a href="<?= site_url('MasterData/KategoriRisiko') ?>" class="nav <?= ($active_menu === 'm_kategori_risiko') ? 'active' : '' ?>" style="text-decoration:none" title="Kategori Risiko">
+          <span class="nav-icon">≡</span> <span class="nav-label">Kategori Risiko</span>
+      </a>
+      <a href="<?= site_url('MasterData/SumberRisiko') ?>" class="nav <?= ($active_menu === 'm_sumber_risiko') ? 'active' : '' ?>" style="text-decoration:none" title="Sumber Risiko">
+          <span class="nav-icon">≡</span> <span class="nav-label">Sumber Risiko</span>
+      </a>
+      <a href="<?= site_url('MasterData/KriteriaDampakKemungkinan') ?>" class="nav <?= ($active_menu === 'm_kriteria_dampak_kemungkinan') ? 'active' : '' ?>" style="text-decoration:none" title="Kriteria Dampak & Kemungkinan">
+          <span class="nav-icon">≡</span> <span class="nav-label">Kriteria Dampak & Kemungkinan</span>
+      </a>
+    <?php endif; ?>
 
     <!-- MENU SETTINGS (Hanya Tampil untuk Administrator) -->
     <?php if ($user_level === 'admin'): ?>
